@@ -16,7 +16,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            color: #5a3e4d; /* Warna teks sedikit lebih hangat */
+            color: #5a3e4d;
             overflow-x: hidden;
         }
 
@@ -24,7 +24,7 @@
             scroll-behavior: smooth;
         }
 
-        /* --- BACKGROUND ANIMATION (LEBIH ROMANTIS) --- */
+        /* --- BACKGROUND ANIMATION --- */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -33,18 +33,16 @@
             height: 100%;
             z-index: -1;
             overflow: hidden;
-            /* UPDATE: Gradien warna lebih hangat dan dalam + Efek Vignette */
             background: 
-                radial-gradient(circle at center, transparent 30%, rgba(120, 20, 60, 0.15) 100%), /* Vignette */
-                linear-gradient(135deg, #ffe3e3 0%, #ffccd5 40%, #e0c3fc 100%); /* Warna Hangat */
+                radial-gradient(circle at center, transparent 30%, rgba(120, 20, 60, 0.15) 100%),
+                linear-gradient(135deg, #ffe3e3 0%, #ffccd5 40%, #e0c3fc 100%);
         }
 
         .heart {
             position: absolute;
             bottom: -10vh;
-            /* UPDATE: Warna elemen terbang disesuaikan */
             color: rgba(255, 105, 180, 0.6);
-            font-size: 24px; /* Sedikit lebih besar */
+            font-size: 24px;
             animation: floatUp 12s linear infinite;
             text-shadow: 0 0 5px rgba(255, 182, 193, 0.5);
         }
@@ -58,11 +56,11 @@
         /* --- TYPOGRAPHY --- */
         h1, h2, h3 {
             font-family: 'Great Vibes', cursive;
-            color: #c2185b; /* Pink tua yang lebih elegan */
+            color: #c2185b;
             font-weight: normal;
         }
         
-        h1 { font-size: 4.5rem; }
+        h1 { font-size: 4.5rem; line-height: 1.2; }
         h2 { font-size: 3rem; margin-bottom: 20px; }
 
         p {
@@ -77,14 +75,13 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 3rem 1rem;
+            padding: 4rem 1rem; /* Padding atas bawah lebih lega */
             text-align: center;
         }
 
         .container {
-            max-width: 1100px; /* Sedikit lebih lebar */
-            width: 95%;
-            /* UPDATE: Lebih putih agar kontras dengan background baru */
+            max-width: 1100px;
+            width: 100%;
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(15px);
             padding: 50px;
@@ -103,7 +100,7 @@
 
         /* --- SLIDE 1: HOME --- */
         .couple-photo-main {
-            width: 280px; /* Sedikit lebih besar */
+            width: 280px;
             height: 280px;
             border-radius: 50%;
             object-fit: cover;
@@ -151,11 +148,12 @@
         }
 
         .timeline-item img {
-            width: 180px; /* Foto timeline lebih besar */
+            width: 180px;
             height: 180px;
             border-radius: 15px;
             object-fit: cover;
             box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            flex-shrink: 0; /* Agar gambar tidak mengecil tertekan teks */
         }
         
         .date {
@@ -165,12 +163,12 @@
             display: block;
         }
 
-        /* --- SLIDE 3: MOMENTS (Gallery - UPDATED BIGGER PHOTOS) --- */
+        /* --- SLIDE 3: MOMENTS (Gallery) --- */
         .gallery-grid {
             display: grid;
-            /* UPDATE: Kolom minimal lebih lebar (280px) agar foto besar */
+            /* Default untuk Laptop: Minimal 280px per kolom */
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px; /* Jarak antar foto lebih lega */
+            gap: 30px;
             margin-top: 40px;
         }
 
@@ -180,7 +178,7 @@
             border-radius: 15px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
-            overflow: hidden; /* Penting untuk efek zoom */
+            overflow: hidden;
         }
 
         .card:hover {
@@ -190,25 +188,22 @@
 
         .card img {
             width: 100%;
-            /* UPDATE: TINGGI FOTO JAUH LEBIH BESAR */
             height: 350px; 
-            object-fit: cover; /* Agar gambar tidak gepeng */
+            object-fit: cover;
             border-radius: 10px;
-            transition: transform 0.6s ease; /* Animasi zoom halus */
+            transition: transform 0.6s ease;
         }
 
-        /* UPDATE: Efek Zoom saat hover agar lebih jelas */
         .card:hover img {
             transform: scale(1.08);
         }
 
         .card p {
             margin-top: 15px;
-            font-size: 1.1rem;
             color: #c2185b;
             font-weight: 600;
             font-family: 'Great Vibes', cursive;
-            font-size: 1.8rem; /* Font caption lebih besar dan romantis */
+            font-size: 1.8rem;
         }
 
         /* --- SLIDE 4: PESAN --- */
@@ -253,15 +248,71 @@
             100% { box-shadow: 0 0 0 0 rgba(214, 51, 132, 0); }
         }
 
-        /* --- RESPONSIVE --- */
+        /* --- FULLY RESPONSIVE TWEAKS --- */
+        
+        /* Tablet & Laptop Kecil */
+        @media (max-width: 1024px) {
+            .container { padding: 40px; }
+            h1 { font-size: 4rem; }
+        }
+
+        /* Mobile (HP) */
         @media (max-width: 768px) {
-            h1 { font-size: 3.5rem; }
-            h2 { font-size: 2.5rem; }
-            .timeline-item { flex-direction: column; text-align: center; padding: 30px 15px; }
-            .timeline-item img { width: 100%; max-width: 250px; height: 250px; margin-bottom: 20px; }
-            .container { padding: 30px 20px; }
-            /* Di HP, foto gallery tetap besar */
-            .card img { height: 300px; }
+            h1 { font-size: 3rem; } /* Font judul lebih kecil di HP */
+            h2 { font-size: 2.2rem; }
+            
+            .container { 
+                padding: 25px 20px; /* Padding kontainer diperkecil */
+                width: 90%; 
+            }
+
+            /* Timeline menjadi atas-bawah dan teks di tengah */
+            .timeline-item { 
+                flex-direction: column !important; 
+                text-align: center !important; 
+                gap: 15px;
+            }
+            
+            .timeline-item div {
+                text-align: center !important;
+            }
+
+            .timeline-item img { 
+                width: 100%; 
+                max-width: 250px; 
+                height: 250px; 
+                margin: 0 auto; /* Tengah */
+            }
+
+            .couple-photo-main {
+                width: 200px;
+                height: 200px;
+            }
+
+            /* Galeri: Tetap terlihat besar dengan 1 kolom */
+            .gallery-grid {
+                grid-template-columns: 1fr; /* 1 Kolom penuh */
+                gap: 25px;
+            }
+
+            .card img {
+                height: auto; /* Tinggi menyesuaikan rasio foto */
+                min-height: 250px;
+                max-height: 400px;
+            }
+            
+            /* Tombol musik agak mengecil */
+            .music-control {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            /* Pesan Penutup */
+            .love-letter-box { padding: 20px; }
+            .love-letter p { font-size: 1rem; }
         }
     </style>
 </head>
@@ -356,7 +407,7 @@
                     <p>"Sayang, terima kasih untuk setiap detik yang kamu habiskan bersamaku. Kamu adalah alasan di balik senyumku setiap hari. Aku tidak menjanjikan dunia yang sempurna, tapi aku berjanji akan selalu berusaha menjadi yang terbaik untukmu. Mari buat lebih banyak kenangan indah bersama."</p>
                 </div>
             </div>
-            <h1 style="font-size: 4rem; margin-top: 30px; color: #c2185b;">I Love You, Forever. ❤️</h1>
+            <h1 style="font-size: 3rem; margin-top: 30px; color: #c2185b;">I Love You, Forever. ❤️</h1>
         </div>
     </section>
 
@@ -386,20 +437,20 @@
                     entry.target.classList.add('visible');
                 }
             });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.15 }); // Threshold lebih kecil biar di HP cepat muncul
 
         document.querySelectorAll('.container').forEach(el => {
             observer.observe(el);
         });
 
-        // --- ANIMASI LATAR BELAKANG (Hati & Kupu-kupu) ---
+        // --- ANIMASI LATAR BELAKANG ---
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
             
             heart.style.left = Math.random() * 100 + "vw";
             heart.style.animationDuration = Math.random() * 5 + 8 + "s"; 
-            heart.style.fontSize = Math.random() * 20 + 15 + "px"; // Ukuran bervariasi
+            heart.style.fontSize = Math.random() * 20 + 15 + "px"; 
 
             const icons = ["❤️", "💖", "🦋", "🌸", "✨", "🤍"];
             heart.innerText = icons[Math.floor(Math.random() * icons.length)];
@@ -411,7 +462,7 @@
             }, 13000);
         }
 
-        setInterval(createHeart, 400); // Muncul sedikit lebih sering
+        setInterval(createHeart, 400); 
 
     </script>
 </body>
